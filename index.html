@@ -1,46 +1,549 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV | Tên Của Bạn</title>
+    <title>Tran Van Luong | DevOps Mobile Engineer & Team Lead</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <img src="https://via.placeholder.com/150" alt="Avatar" class="avatar">
-            <h1>Tên Của Bạn</h1>
-            <p class="title">Frontend Developer</p>
-            <button id="theme-toggle">Đổi giao diện (Dark Mode)</button>
-        </header>
-
-        <main>
-            <section class="card">
-                <h2>Giới thiệu bản thân</h2>
-                <p>Tôi là một lập trình viên đam mê học hỏi, thích xây dựng các trang web đẹp và trải nghiệm người dùng
-                    tốt.</p>
-            </section>
-
-            <section class="card">
-                <h2>Kỹ năng</h2>
-                <ul class="skills-list">
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                    <li>JavaScript</li>
-                    <li>Git & GitHub</li>
+    <header>
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-logo">LUOM<span>.Dev</span></div>
+                <ul class="nav-links">
+                    <li><a href="#summary" data-vi="Giới thiệu" data-en="Summary">Summary</a></li>
+                    <li><a href="#experience" data-vi="Kinh nghiệm" data-en="Experience">Experience</a></li>
+                    <li><a href="#projects" data-vi="Dự án" data-en="Projects">Projects</a></li>
                 </ul>
+                <div class="lang-switch">
+                    <button id="btn-en" class="lang-btn active">EN</button>
+                    <span class="separator">|</span>
+                    <button id="btn-vi" class="lang-btn">VI</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <div class="avatar">
+                    <img src="./assets/avatar.jpg" alt="Tran Van Luong">
+                </div>
+                <h1>Tran Van Luong</h1>
+                <p class="tagline" data-en="DevOps Mobile Engineer & Team Lead"
+                    data-vi="Kỹ sư DevOps Mobile & Trưởng nhóm phát triển">DevOps Mobile Engineer & Team Lead</p>
+                <div class="social-links">
+                    <a href="https://github.com/tranluong96" target="_blank" title="GitHub"><i
+                            class="fab fa-github"></i></a>
+                    <a href="https://join.skype.com/invite/iL5PfxjLfwrv" target="_blank" title="Skype"><i
+                            class="fab fa-skype"></i></a>
+                    <a href="mailto:luongtvit96@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3 data-en="<i class='fas fa-user'></i> Personal Info"
+                    data-vi="<i class='fas fa-user'></i> Thông tin cá nhân"><i class="fas fa-user"></i> Personal Info
+                </h3>
+                <ul class="info-list">
+                    <li data-en="<i class='fas fa-calendar-alt'></i> <strong>DOB:</strong> Nov 02, 1996"
+                        data-vi="<i class='fas fa-calendar-alt'></i> <strong>Ngày sinh:</strong> 02/11/1996"><i
+                            class="fas fa-calendar-alt"></i> <strong>DOB:</strong> Nov 02, 1996</li>
+                    <li data-en="<i class='fas fa-map-marker-alt'></i> <strong>Location:</strong> Da Nang, VN"
+                        data-vi="<i class='fas fa-map-marker-alt'></i> <strong>Địa chỉ:</strong> Đà Nẵng, VN"><i
+                            class="fas fa-map-marker-alt"></i> <strong>Location:</strong> Da Nang, VN</li>
+                    <li data-en="<i class='fas fa-phone'></i> <strong>Phone:</strong> 0375 259 xxx"
+                        data-vi="<i class='fas fa-phone'></i> <strong>SĐT:</strong> 0375 259 xxx"><i
+                            class="fas fa-phone"></i> <strong>Phone:</strong> 0375 259 xxx</li>
+                    <li data-en="<i class='fas fa-venus-mars'></i> <strong>Gender:</strong> Male"
+                        data-vi="<i class='fas fa-venus-mars'></i> <strong>Giới tính:</strong> Nam"><i
+                            class="fas fa-venus-mars"></i> <strong>Gender:</strong> Male</li>
+                </ul>
+            </div>
+
+            <div class="other-hobbies">
+                <h3 data-en="<i class='fas fa-heart'></i> Hobbies" data-vi="<i class='fas fa-heart'></i> Sở thích"><i
+                        class="fas fa-heart"></i> Hobbies</h3>
+                <div class="hobby-tags">
+                    <span data-en="<i class='fas fa-futbol'></i> Football"
+                        data-vi="<i class='fas fa-futbol'></i> Bóng đá"><i class="fas fa-futbol"></i> Football</span>
+                    <span data-en="<i class='fas fa-badminton'></i> Badminton"
+                        data-vi="<i class='fas fa-badminton'></i> Cầu lông"><i class="fas fa-badminton"></i>
+                        Badminton</span>
+                    <span data-en="<i class='fas fa-swimmer'></i> Swimming"
+                        data-vi="<i class='fas fa-swimmer'></i> Bơi lội"><i class="fas fa-swimmer"></i> Swimming</span>
+                    <span data-en="<i class='fas fa-campground'></i> Camping"
+                        data-vi="<i class='fas fa-campground'></i> Cắm trại"><i class="fas fa-campground"></i>
+                        Camping</span>
+                    <span data-en="<i class='fas fa-volleyball-ball'></i> Volleyball"
+                        data-vi="<i class='fas fa-volleyball-ball'></i> Bóng chuyền"><i
+                            class="fas fa-volleyball-ball"></i> Volleyball</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <section class="section" id="summary">
+                <h2 class="section-title" data-en="Professional Summary" data-vi="Tóm tắt chuyên môn">Professional
+                    Summary</h2>
+                <p class="summary-text"
+                    data-en="Dynamic <strong>Software Engineer & Team Lead</strong> with over 8 years of experience in the IT industry. Specializing in <strong>Mobile Cross-Platform (React Native/Flutter)</strong> and <strong>DevOps for Mobile</strong> (App Store & Google Play deployment). Proven track record in developing complex <strong>ERP systems</strong> and modern Web applications. Passionate about leading teams, optimizing development lifecycles, and continuously mastering new technologies like AI and Blockchain."
+                    data-vi="<strong>Kỹ sư phần mềm & Trưởng nhóm</strong> năng động với hơn 8 năm kinh nghiệm trong ngành IT. Chuyên sâu về <strong>Mobile Cross-Platform (React Native/Flutter)</strong> và <strong>DevOps Mobile</strong> (triển khai lên App Store & Google Play). Có bề dày kinh nghiệm trong việc phát triển các <strong>hệ thống ERP</strong> phức tạp và ứng dụng Web hiện đại. Đam mê dẫn dắt đội ngũ, tối ưu hóa quy trình phát triển và liên tục làm chủ các công nghệ mới như AI và Blockchain.">
+                    Dynamic <strong>Software Engineer & Team Lead</strong> with over 8 years of experience in the IT
+                    industry. Specializing in <strong>Mobile Cross-Platform (React Native/Flutter)</strong> and
+                    <strong>DevOps for Mobile</strong> (App Store & Google Play deployment). Proven track record in
+                    developing complex <strong>ERP systems</strong> and modern Web applications. Passionate about
+                    leading teams, optimizing development lifecycles, and continuously mastering new technologies like
+                    AI and Blockchain.
+                </p>
             </section>
 
-            <section class="card">
-                <h2>Liên hệ</h2>
-                <p>Email: emailcuaban@example.com</p>
-                <p>GitHub: <a href="https://github.com/username-cua-ban">github.com/username-cua-ban</a></p>
+            <section class="section">
+                <h2 class="section-title" data-en="Technical Expertise" data-vi="Kỹ năng chuyên môn">Technical Expertise
+                </h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h4 data-en="Mobile & DevOps" data-vi="Di động & DevOps">Mobile & DevOps</h4>
+                        <p>React Native, Flutter, App Store Connect, Google Play Console</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="--progress-width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4 data-en="Web & Backend" data-vi="Web & Backend">Web & Backend</h4>
+                        <p>ReactJS, PHP (Laravel), Node.js (Express), Coldfusion (CF), HTML/CSS/JS</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="--progress-width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4 data-en="Databases & OS" data-vi="Cơ sở dữ liệu & HĐH">Databases & OS</h4>
+                        <p>MySQL, SQL Server, Postgres SQL, Ubuntu, MacOS, Windows</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="--progress-width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4 data-en="Multimedia & Tools" data-vi="Đa phương tiện & Công cụ">Multimedia & Tools</h4>
+                        <p>Adobe Premiere, Photoshop, Lightroom, Git, VSCode</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="--progress-width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
             </section>
+
+            <section class="section" id="experience">
+                <h2 class="section-title" data-en="Work Experience" data-vi="Kinh nghiệm làm việc">Work Experience</h2>
+                <div class="timeline">
+
+                    <div class="timeline-item highlight">
+                        <div class="time" data-en="2022 - Present" data-vi="2022 - Hiện tại">2022 - Present</div>
+                        <div class="content">
+                            <strong data-en="株式会社 DIPRO (Full-time)" data-vi="Công ty cổ phần DIPRO (Full-time)">株式会社
+                                DIPRO (Full-time)</strong>
+                            <p class="role-title" data-en="DevOps Mobile Engineer & Team Lead"
+                                data-vi="Kỹ sư DevOps Mobile & Trưởng nhóm">DevOps Mobile Engineer & Team Lead</p>
+                            <ul class="job-details">
+                                <li data-en="<strong>Team Leadership:</strong> Leading mobile development teams to deliver high-quality React Native & Flutter applications."
+                                    data-vi="<strong>Lãnh đạo đội nhóm:</strong> Dẫn dắt đội ngũ phát triển bàn giao các ứng dụng React Native & Flutter chất lượng cao.">
+                                    <strong>Team Leadership:</strong> Leading mobile development teams to deliver
+                                    high-quality React Native & Flutter applications.
+                                </li>
+                                <li data-en="<strong>DevOps Specialist:</strong> Managing full deployment cycles on Apple App Store and Google Play Store."
+                                    data-vi="<strong>Chuyên gia DevOps:</strong> Quản lý toàn bộ chu kỳ phát hành trên Apple App Store và Google Play Store.">
+                                    <strong>DevOps Specialist:</strong> Managing full deployment cycles on Apple App
+                                    Store and Google Play Store.
+                                </li>
+                                <li data-en="<strong>Software Engineering:</strong> Developing Mobile Enterprise solutions and modern Web platforms using ReactJS."
+                                    data-vi="<strong>Kỹ sư phần mềm:</strong> Phát triển các giải pháp Mobile Doanh nghiệp và nền tảng Web hiện đại bằng ReactJS.">
+                                    <strong>Software Engineering:</strong> Developing Mobile Enterprise solutions and
+                                    modern Web platforms using ReactJS.
+                                </li>
+                            </ul>
+                            <div class="hobby-tags mini">
+                                <span>Team Lead</span> <span>React Native</span> <span>Flutter</span>
+                                <span>DevOps</span> <span>App Store Connect</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="time" data-en="2018 - 2022" data-vi="2018 - 2022">2018 - 2022</div>
+                        <div class="content">
+                            <strong data-en="Software Engineer @ TNO Systems Pte Ltd (Globe3 ERP)"
+                                data-vi="Kỹ sư phần mềm @ TNO Systems Pte Ltd (Globe3 ERP)">Software Engineer @ TNO
+                                Systems Pte Ltd (Globe3 ERP)</strong>
+                            <p data-en="Developed core modules for Enterprise Resource Planning (ERP) systems. Built robust back-end solutions using PHP, Coldfusion, and SQL Server."
+                                data-vi="Phát triển các phân hệ cốt lõi cho hệ thống quản trị doanh nghiệp (ERP). Xây dựng giải pháp back-end mạnh mẽ sử dụng PHP, Coldfusion và SQL Server.">
+                                Developed core modules for Enterprise Resource Planning (ERP) systems. Built robust
+                                back-end solutions using PHP, Coldfusion, and SQL Server.</p>
+                            <div class="hobby-tags mini">
+                                <span>ERP Management</span> <span>PHP</span> <span>Coldfusion</span> <span>SQL
+                                    Server</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="time" data-en="2017 - 2017" data-vi="2017 - 2017">2017 - 2017</div>
+                        <div class="content">
+                            <strong data-en="Frontend Developer @ Caters De Vietnam"
+                                data-vi="Lập trình viên Frontend @ Caters De Vietnam">Frontend Developer @ Caters De
+                                Vietnam</strong>
+                            <p data-en="Responsible for Front-end development, slicing PSD to HTML/CSS/Javascript and UI/UX optimization."
+                                data-vi="Chịu trách nhiệm lập trình Front-end, cắt giao diện từ PSD sang HTML/CSS/Javascript và tối ưu hóa UI/UX.">
+                                Responsible for Front-end development, slicing PSD to HTML/CSS/Javascript and UI/UX
+                                optimization.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-en="Education & Training" data-vi="Học vấn & Đào tạo">Education &
+                    Training</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time" data-en="2017 - 2018" data-vi="2017 - 2018">2017 - 2018</div>
+                        <div class="content">
+                            <strong data-en="PHP Laravel Framework 5.7 Certification"
+                                data-vi="Chứng chỉ lập trình PHP Laravel Framework 5.7">PHP Laravel Framework 5.7
+                                Certification</strong>
+                            <p data-en="VinaEnter Da Nang - Specialized in backend web development."
+                                data-vi="VinaEnter Đà Nẵng - Đào tạo chuyên sâu về phát triển web backend.">VinaEnter Da
+                                Nang - Specialized in backend web development.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time" data-en="2014 - 2017" data-vi="2014 - 2017">2014 - 2017</div>
+                        <div class="content">
+                            <strong data-en="IT Degree - University of Technology and Education (Danang)"
+                                data-vi="Cử nhân CNTT - Đại học Sư phạm Kỹ thuật Đà Nẵng">IT Degree - University of
+                                Technology and Education (Danang)</strong>
+                            <p data-en="Major in Information Technology." data-vi="Chuyên ngành Công nghệ thông tin.">
+                                Major in Information Technology.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="projects">
+                <h2 class="section-title" data-en="Key Projects" data-vi="Dự án tiêu biểu">Key Projects</h2>
+                <div class="projects-grid">
+
+                    <div class="project-card" style="margin-bottom: 20px; border-left: 3px solid #61fb94;">
+                        <div class="project-badge" data-en="Enterprise Solution" data-vi="Giải pháp Doanh nghiệp">
+                            Enterprise Solution</div>
+                        <h3 data-en="Global ERP Enterprise System" data-vi="Hệ thống ERP Toàn cầu">Global ERP Enterprise
+                            System</h3>
+                        <p data-en="<strong>Role:</strong> Front-end Developer (Business Logic Specialist)"
+                            data-vi="<strong>Vai trò:</strong> Front-end Developer (Chuyên viên Logic nghiệp vụ)">
+                            <strong>Role:</strong> Front-end Developer (Business Logic Specialist)
+                        </p>
+                        <p data-en="<strong>Technical Stack:</strong> JavaScript, PostgreSQL, HTML5, CSS3, jQuery"
+                            data-vi="<strong>Công nghệ:</strong> JavaScript, PostgreSQL, HTML5, CSS3, jQuery">
+                            <strong>Technical Stack:</strong> JavaScript, PostgreSQL, HTML5, CSS3, jQuery
+                        </p>
+                        <p class="project-desc"
+                            data-en="Developed and optimized core modules for a comprehensive Global ERP system, focusing on complex business workflows and high-performance data handling:"
+                            data-vi="Phát triển và tối ưu hóa các phân hệ cốt lõi cho hệ thống ERP toàn cầu, tập trung vào luồng nghiệp vụ phức tạp và xử lý dữ liệu hiệu suất cao:">
+                            Developed and optimized core modules for a comprehensive Global ERP system, focusing on
+                            complex business workflows and high-performance data handling:
+                        </p>
+                        <ul class="job-details"
+                            style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                            <li data-en="<strong>Inventory & Stock Management:</strong> Engineered the <strong>Stock Code</strong> tracking system, ensuring accurate real-time inventory control."
+                                data-vi="<strong>Quản lý kho:</strong> Xây dựng hệ thống theo dõi <strong>Stock Code</strong>, đảm bảo kiểm soát tồn kho thời gian thực chính xác.">
+                                <strong>Inventory & Stock Management:</strong> Engineered the <strong>Stock
+                                    Code</strong> tracking system, ensuring accurate real-time inventory control.
+                            </li>
+                            <li data-en="<strong>Procurement & Purchasing:</strong> Built streamlined <strong>Purchase</strong> workflows, managing everything from RFQs to Purchase Orders (PO)."
+                                data-vi="<strong>Thu mua:</strong> Xây dựng luồng công việc <strong>Mua hàng</strong> tối ưu, quản lý từ yêu cầu báo giá đến Đơn đặt hàng (PO).">
+                                <strong>Procurement & Purchasing:</strong> Built streamlined <strong>Purchase</strong>
+                                workflows, managing everything from RFQs to Purchase Orders (PO).
+                            </li>
+                            <li data-en="<strong>Financial Operations:</strong> Developed automated <strong>Invoicing</strong> and debt reconciliation modules for seamless cash flow management."
+                                data-vi="<strong>Hoạt động tài chính:</strong> Phát triển module tự động tạo <strong>Hóa đơn</strong> và đối soát công nợ giúp quản lý dòng tiền mượt mà.">
+                                <strong>Financial Operations:</strong> Developed automated <strong>Invoicing</strong>
+                                and debt reconciliation modules for seamless cash flow management.
+                            </li>
+                            <li data-en="<strong>Payroll & HRM:</strong> Implemented <strong>Payslip</strong> generation engines with complex tax, insurance, and attendance logic."
+                                data-vi="<strong>Nhân sự & Tiền lương:</strong> Tích hợp engine tự động tạo <strong>Phiếu lương</strong> với logic phức tạp về thuế, bảo hiểm và chấm công.">
+                                <strong>Payroll & HRM:</strong> Implemented <strong>Payslip</strong> generation engines
+                                with complex tax, insurance, and attendance logic.
+                            </li>
+                            <li data-en="<strong>Data Strategy:</strong> Crafted and optimized <strong>PostgreSQL</strong> queries to deliver precise, real-time financial and operational reports."
+                                data-vi="<strong>Xử lý dữ liệu:</strong> Tối ưu hóa các truy vấn <strong>PostgreSQL</strong> để cung cấp báo cáo tài chính và vận hành chính xác.">
+                                <strong>Data Strategy:</strong> Crafted and optimized <strong>PostgreSQL</strong>
+                                queries to deliver precise, real-time financial and operational reports.
+                            </li>
+                        </ul>
+                        <div class="hobby-tags mini">
+                            <span>ERP Logic</span> <span>Inventory</span> <span>Invoicing</span> <span>Payroll</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card" style="margin-bottom: 20px; border-left: 3px solid #61dafb;">
+                        <div class="project-badge" style="background: #61dafb; color: #000;"
+                            data-en="React Native Stack" data-vi="Công nghệ React Native">React Native Stack</div>
+                        <h3 data-en="Enterprise Cross-Platform Ecosystems" data-vi="Hệ sinh thái ứng dụng Đa nền tảng">
+                            Enterprise Cross-Platform Ecosystems</h3>
+                        <p data-en="<strong>Role:</strong> Technical Lead & Mobile DevOps Engineer"
+                            data-vi="<strong>Vai trò:</strong> Technical Lead & Kỹ sư Mobile DevOps">
+                            <strong>Role:</strong> Technical Lead & Mobile DevOps Engineer
+                        </p>
+                        <p data-en="<strong>Project Initials:</strong> StepTra..., Pharmacy..., GC..., Ansi..."
+                            data-vi="<strong>Tên viết tắt dự án:</strong> StepTra..., Pharmacy..., GC..., Ansi...">
+                            <strong>Project Initials:</strong> StepTra..., Pharmacy..., GC..., Ansi...
+                        </p>
+                        <p class="project-desc"
+                            data-en="Led the development of multiple high-performance apps focusing on health-tracking, pharmaceutical retail, and enterprise management."
+                            data-vi="Dẫn dắt phát triển nhiều ứng dụng hiệu suất cao tập trung vào theo dõi sức khỏe, bán lẻ dược phẩm và quản lý doanh nghiệp.">
+                            Led the development of multiple high-performance apps focusing on health-tracking,
+                            pharmaceutical retail, and enterprise management.
+                        </p>
+                        <ul class="job-details" style="font-size: 0.85rem; color: var(--text-secondary);">
+                            <li data-en="<strong>Technical Mastery:</strong> Implemented <strong>Google Maps tracking</strong>, real-time <strong>Firebase</strong> integration, and <strong>OpenCV</strong> for image processing."
+                                data-vi="<strong>Làm chủ công nghệ:</strong> Tích hợp <strong>Google Maps tracking</strong>, dịch vụ <strong>Firebase</strong> thời gian thực, <strong>Socket.io</strong> và <strong>OpenCV</strong> để xử lý ảnh.">
+                                <strong>Technical Mastery:</strong> Implemented <strong>Google Maps tracking</strong>,
+                                real-time <strong>Firebase</strong> integration, <strong>Socket.io</strong> and
+                                <strong>OpenCV</strong> for image
+                                processing.
+                            </li>
+                            <li data-en="<strong>Architecture & State:</strong> Built scalable structures using <strong>Redux Saga</strong> and <strong>Redux Toolkit</strong>. Optimized navigation with advanced Router configurations."
+                                data-vi="<strong>Kiến trúc & Quản lý trạng thái:</strong> Xây dựng cấu trúc mở rộng bằng <strong>Redux Saga</strong> và <strong>Redux Toolkit</strong>. Tối ưu hóa Router chuyển trang.">
+                                <strong>Architecture & State:</strong> Built scalable structures using <strong>Redux
+                                    Saga</strong> and <strong>Redux Toolkit</strong>. Optimized navigation with advanced
+                                Router configurations.
+                            </li>
+                            <li data-en="<strong>UX/Animation:</strong> Crafted smooth fluid animations and optimized location-based services (tracking/geofencing)."
+                                data-vi="<strong>UX & Chuyển động:</strong> Thiết kế animation mượt mà và tối ưu hóa các dịch vụ định vị (tracking/geofencing).">
+                                <strong>UX/Animation:</strong> Crafted smooth fluid animations and optimized
+                                location-based services (tracking/geofencing).
+                            </li>
+                            <li data-en="<strong>Sourcebase Template:</strong> Developed a standardized <strong>Core Template</strong> to reduce project initialization time by 40%."
+                                data-vi="<strong>Sourcebase Mẫu:</strong> Phát triển bộ <strong>Core Template</strong> chuẩn hóa giúp giảm 40% thời gian khởi tạo dự án mới.">
+                                <strong>Sourcebase Template:</strong> Developed a standardized <strong>Core
+                                    Template</strong> to reduce project initialization time by 40%.
+                            </li>
+                        </ul>
+                        <div class="hobby-tags mini">
+                            <span>Redux Saga/Toolkit</span> <span>Google Maps</span> <span>OpenCV</span>
+                            <span>Animation</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card" style="border-left: 3px solid #0371cb;">
+                        <div class="project-badge" style="background: #02569b; color: #fff;" data-en="Flutter Stack"
+                            data-vi="Công nghệ Flutter">Flutter Stack</div>
+                        <h3 data-en="Scalable Mobile Solutions" data-vi="Giải pháp di động mở rộng">Scalable Mobile
+                            Solutions</h3>
+                        <p data-en="<strong>Role:</strong> Technical Lead & Mobile DevOps Engineer"
+                            data-vi="<strong>Vai trò:</strong> Technical Lead & Kỹ sư Mobile DevOps">
+                            <strong>Role:</strong> Technical Lead & Mobile DevOps Engineer
+                        </p>
+                        <p data-en="<strong>Project Initials:</strong> IMIC..., Internal..., Onse..., Pets..., EsKit..., Mahi..."
+                            data-vi="<strong>Tên viết tắt dự án:</strong> IMIC..., Internal..., Onse..., Pets..., EsKit..., Mahi...">
+                            <strong>Project Initials:</strong> IMIC..., Internal..., Onse..., Pets..., EsKit..., Mahi...
+                        </p>
+                        <p class="project-desc"
+                            data-en="Managed and architected a diverse portfolio of Flutter applications ranging from internal corporate tools to pet-care and service platforms."
+                            data-vi="Quản lý và thiết kế kiến trúc cho một danh mục đa dạng các ứng dụng Flutter từ công cụ nội bộ đến nền tảng dịch vụ chăm sóc thú cưng.">
+                            Managed and architected a diverse portfolio of Flutter applications ranging from internal
+                            corporate tools to pet-care and service platforms.
+                        </p>
+                        <ul class="job-details" style="font-size: 0.85rem; color: var(--text-secondary);">
+                            <li data-en="<strong>Advanced Architecture:</strong> Applied <strong>Clean Architecture</strong> with <strong>MVVM</strong>, <strong>BLoC (Event-State)</strong>, and <strong>Riverpod</strong> for robust state management."
+                                data-vi="<strong>Kiến trúc bậc cao:</strong> Ứng dụng <strong>Clean Architecture</strong> với <strong>MVVM</strong>, <strong>BLoC</strong>, và <strong>Riverpod</strong> để quản lý state ổn định.">
+                                <strong>Advanced Architecture:</strong> Applied <strong>Clean Architecture</strong> with
+                                <strong>MVVM</strong>, <strong>BLoC (Event-State)</strong>, and
+                                <strong>Riverpod</strong> for robust state management.
+                            </li>
+                            <li data-en="<strong>DevOps Leadership:</strong> Automated CI/CD pipelines for <strong>App Store Connect</strong> and <strong>Google Play Console</strong> deployment."
+                                data-vi="<strong>Lãnh đạo DevOps:</strong> Tự động hóa luồng CI/CD triển khai ứng dụng lên <strong>App Store Connect</strong> và <strong>Google Play Console</strong>.">
+                                <strong>DevOps Leadership:</strong> Automated CI/CD pipelines for <strong>App Store
+                                    Connect</strong> and <strong>Google Play Console</strong> deployment.
+                            </li>
+                            <li data-en="<strong>Feature Development:</strong> Integrated complex <strong>Google Maps tracking</strong>, Firebase services, and custom animations."
+                                data-vi="<strong>Phát triển tính năng:</strong> Tích hợp <strong>Google Maps tracking</strong> phức tạp, dịch vụ Firebase và hiệu ứng chuyển động tùy chỉnh.">
+                                <strong>Feature Development:</strong> Integrated complex <strong>Google Maps
+                                    tracking</strong>, Firebase services, and custom animations.
+                            </li>
+                            <li data-en="<strong>Sourcebase Template:</strong> Engineered a Flutter <strong>Core Architecture</strong> to ensure consistency across all internal and outsourced projects."
+                                data-vi="<strong>Sourcebase Mẫu:</strong> Thiết kế <strong>Kiến trúc Lõi</strong> Flutter để đảm bảo tính đồng nhất giữa tất cả dự án nội bộ và gia công.">
+                                <strong>Sourcebase Template:</strong> Engineered a Flutter <strong>Core
+                                    Architecture</strong> to ensure consistency across all internal and outsourced
+                                projects.
+                            </li>
+                        </ul>
+                        <div class="hobby-tags mini">
+                            <span>BLoC</span> <span>Riverpod</span> <span>Clean Architecture</span> <span>CI/CD</span>
+                            <span>MVVM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-en="Mobile DevOps & Store Management"
+                    data-vi="Mobile DevOps & Quản lý Store">Mobile DevOps & Store Management</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h4><i class="fab fa-google-play"></i> Google Play Console</h4>
+                        <ul class="job-details"
+                            style="font-size: 0.85rem; color: var(--text-secondary); list-style: none; padding: 0;">
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Deployment:</strong> Managing Alpha/Beta testing tracks and Production releases."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Triển khai:</strong> Quản lý các luồng thử nghiệm Alpha/Beta và phát hành Production.">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i>
+                                <strong>Deployment:</strong> Managing Alpha/Beta testing tracks and Production releases.
+                            </li>
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Store Listing:</strong> Optimizing Metadata, Screenshots, and ASO for better visibility."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Giao diện Store:</strong> Tối ưu hóa Metadata, Ảnh chụp màn hình và ASO để tăng lượt tải.">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i> <strong>Store
+                                    Listing:</strong> Optimizing Metadata, Screenshots, and ASO for better visibility.
+                            </li>
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>App Integrity:</strong> Handling App Bundle (AAB) and signing keys."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Bảo mật:</strong> Xử lý App Bundle (AAB) và các khóa chữ ký (signing keys).">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i> <strong>App
+                                    Integrity:</strong> Handling App Bundle (AAB) and signing keys.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-item">
+                        <h4><i class="fab fa-apple"></i> App Store Connect</h4>
+                        <ul class="job-details"
+                            style="font-size: 0.85rem; color: var(--text-secondary); list-style: none; padding: 0;">
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Release Management:</strong> TestFlight distribution and App Review submissions."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Quản lý phát hành:</strong> Phân phối TestFlight và đệ trình App Review.">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i> <strong>Release
+                                    Management:</strong> TestFlight distribution and App Review submissions.
+                            </li>
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Certificates:</strong> Managing Provisioning Profiles, Certificates, and Identifiers."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Chứng chỉ:</strong> Quản lý Provisioning Profiles, Chứng chỉ và Identifiers.">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i>
+                                <strong>Certificates:</strong> Managing Provisioning Profiles, Certificates, and
+                                Identifiers.
+                            </li>
+                            <li data-en="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>In-App Purchases:</strong> Configuring <strong>Subscriptions</strong> and <strong>Consumables</strong>."
+                                data-vi="<i class='fas fa-check-circle' style='color: var(--accent-color);'></i> <strong>Thanh toán In-App:</strong> Cấu hình <strong>Gói đăng ký định kỳ</strong> và <strong>Vật phẩm tiêu hao</strong>.">
+                                <i class="fas fa-check-circle" style="color: var(--accent-color);"></i> <strong>In-App
+                                    Purchases:</strong> Configuring <strong>Subscriptions</strong> and
+                                <strong>Consumables</strong>.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card" style="margin-top: 20px; border: 1px dashed var(--accent-color);">
+                    <h4 style="color: var(--accent-color); margin-bottom: 10px;"
+                        data-en="<i class='fas fa-file-invoice-dollar'></i> Monetization & Payment Integration"
+                        data-vi="<i class='fas fa-file-invoice-dollar'></i> Kiếm tiền & Tích hợp thanh toán"><i
+                            class="fas fa-file-invoice-dollar"></i> Monetization & Payment Integration</h4>
+                    <p class="project-desc" style="font-size: 0.9rem;"
+                        data-en="Expertise in integrating advanced payment systems and recurring revenue models for global markets:"
+                        data-vi="Kinh nghiệm chuyên môn trong việc tích hợp hệ thống thanh toán nâng cao và mô hình doanh thu định kỳ cho thị trường toàn cầu:">
+                        Expertise in integrating advanced payment systems and recurring revenue models for global
+                        markets:
+                    </p>
+                    <ul class="job-details" style="font-size: 0.85rem; color: var(--text-secondary);">
+                        <li data-en="<strong>Subscription Models:</strong> Implementing Auto-renewable subscriptions with complex grace periods and billing retry logic."
+                            data-vi="<strong>Mô hình đăng ký:</strong> Triển khai gia hạn tự động với chu kỳ ân hạn phức tạp và logic thử lại khi thanh toán lỗi.">
+                            <strong>Subscription Models:</strong> Implementing Auto-renewable subscriptions with complex
+                            grace periods and billing retry logic.
+                        </li>
+                        <li data-en="<strong>Digital Payments:</strong> Seamless integration of <strong>Apple Pay</strong> and <strong>Google Pay</strong> for secure, one-tap transactions."
+                            data-vi="<strong>Thanh toán số:</strong> Tích hợp mượt mà <strong>Apple Pay</strong> và <strong>Google Pay</strong> cho các giao dịch 1-chạm bảo mật.">
+                            <strong>Digital Payments:</strong> Seamless integration of <strong>Apple Pay</strong> and
+                            <strong>Google Pay</strong> for secure, one-tap transactions.
+                        </li>
+                        <li data-en="<strong>Revenue Tracking:</strong> Synchronizing Store receipts with Backend (Node.js/Firebase) for cross-platform purchase validation."
+                            data-vi="<strong>Theo dõi doanh thu:</strong> Đồng bộ hóa biên lai Store với Backend (Node.js/Firebase) để xác thực thanh toán đa nền tảng.">
+                            <strong>Revenue Tracking:</strong> Synchronizing Store receipts with Backend
+                            (Node.js/Firebase) for cross-platform purchase validation.
+                        </li>
+                    </ul>
+                    <div class="hobby-tags mini">
+                        <span>Apple Pay</span> <span>Google Pay</span> <span>Subcription</span> <span>In-App
+                            Purchase</span> <span>RevenueCat</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-en="Growth & Future Plans" data-vi="Mục tiêu phát triển">Growth & Future
+                    Plans</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time" data-en="2026 Goal" data-vi="Mục tiêu 2026">2026 Goal</div>
+                        <div class="content">
+                            <strong data-en="AI & Blockchain Integration" data-vi="Tích hợp AI & Blockchain">AI &
+                                Blockchain Integration</strong>
+                            <p data-en="Mastering AI-driven mobile features and exploring Web3/Blockchain development for decentralized apps."
+                                data-vi="Làm chủ các tính năng di động dựa trên AI và khám phá phát triển Web3/Blockchain cho ứng dụng phi tập trung.">
+                                Mastering AI-driven mobile features and exploring Web3/Blockchain development for
+                                decentralized apps.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title" data-en="Career Aspirations & Growth"
+                    data-vi="Định hướng thăng tiến & Phát triển">Career Aspirations & Growth</h2>
+                <div class="timeline">
+
+                    <div class="timeline-item highlight">
+                        <div class="time" data-en="Short-term" data-vi="Ngắn hạn">Short-term</div>
+                        <div class="content">
+                            <strong data-en="Senior Tech Lead & Cloud Architecture"
+                                data-vi="Senior Tech Lead & Kiến trúc Đám mây">Senior Tech Lead & Cloud
+                                Architecture</strong>
+                            <p data-en="Deep diving into Cloud computing platforms (AWS, GCP), microservices, and system architecture to effectively lead cross-functional engineering teams and build highly scalable enterprise products."
+                                data-vi="Nghiên cứu sâu về các nền tảng Điện toán đám mây (AWS, GCP), microservices và kiến trúc hệ thống để dẫn dắt các đội ngũ kỹ thuật và xây dựng các sản phẩm doanh nghiệp có khả năng mở rộng cao.">
+                                Deep diving into Cloud computing platforms (AWS, GCP), microservices, and system
+                                architecture to effectively lead cross-functional engineering teams and build highly
+                                scalable enterprise products.
+                            </p>
+                            <div class="hobby-tags mini" style="margin-top: 12px;">
+                                <span>AWS / GCP</span> <span>System Architecture</span> <span>Microservices</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item highlight"
+                        style="border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05);">
+                        <div class="time" style="color: #f59e0b;" data-en="Long-term" data-vi="Dài hạn">Long-term</div>
+                        <div class="content">
+                            <strong data-en="Product Manager (PM)" data-vi="Quản lý Sản phẩm (PM)">Product Manager
+                                (PM)</strong>
+                            <p data-en="Bridging the gap between technology and business. Enhancing skills in Product Strategy, Agile methodologies, and data-driven decision making to deliver user-centric solutions that align with business goals."
+                                data-vi="Trở thành cầu nối giữa công nghệ và kinh doanh. Nâng cao kỹ năng về Chiến lược Sản phẩm, phương pháp Agile và ra quyết định dựa trên dữ liệu để mang lại các giải pháp tối ưu cho người dùng và doanh nghiệp.">
+                                Bridging the gap between technology and business. Enhancing skills in Product Strategy,
+                                Agile methodologies, and data-driven decision making to deliver user-centric solutions
+                                that align with business goals.
+                            </p>
+                            <div class="hobby-tags mini" style="margin-top: 12px;">
+                                <span style="border-color: #f59e0b; color: #f59e0b;">Product Strategy</span>
+                                <span style="border-color: #f59e0b; color: #f59e0b;">Agile/Scrum</span>
+                                <span style="border-color: #f59e0b; color: #f59e0b;">Data-Driven</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </main>
     </div>
+
     <script src="script.js"></script>
 </body>
 

@@ -1,88 +1,572 @@
-/* Giao diện mặc định (Sáng) */
-:root {
-    --bg-color: #f4f4f9;
-    --text-color: #333;
-    --card-bg: #fff;
-    --primary-color: #007bff;
+/* --- [TẠO ANIMATION KEYFRAMES] --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Giao diện tối (Dark mode) */
-body.dark-mode {
-    --bg-color: #121212;
-    --text-color: #f4f4f9;
-    --card-bg: #1e1e1e;
-    --primary-color: #bb86fc;
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes skillFill {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: var(--progress-width);
+    }
+
+    /* Dùng biến CSS để fill đến đúng mức */
+}
+
+/* --- [STYLE GỐC ĐÃ CÓ VÀ CẬP NHẬT] --- */
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --accent-color: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* [UX] Hiệu ứng cuộn mượt mà khi click link nội bộ */
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
     background-color: var(--bg-color);
-    color: var(--text-color);
-    margin: 0;
-    padding: 0;
-    transition: background-color 0.3s, color 0.3s;
+    color: var(--text-primary);
+    line-height: 1.6;
+    background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 20%);
+    overflow-x: hidden;
+    /* Tránh scroll ngang khi có animation */
 }
 
 .container {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 20px;
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    /* Tăng gap cho thoáng */
+    max-width: 1300px;
+    /* Tăng độ rộng tối đa */
+    margin: 60px auto;
+    padding: 0 20px;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 40px;
+/* --- [UX/ANIMATION] Sidebar vào từ bên trái --- */
+/* --- Cập nhật class .sidebar --- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeInLeft 1s ease-out;
+
+    /* Thêm 4 dòng này để làm hiệu ứng trượt (Sticky) */
+    position: sticky;
+    top: 100px;
+    /* Cách mép trên 100px để không bị Navbar đè */
+    align-self: start;
+    /* Rất quan trọng trong CSS Grid để sticky hoạt động */
+    max-height: calc(100vh - 120px);
+    /* Đảm bảo Sidebar không dài quá màn hình */
+    overflow-y: auto;
+    /* Tự động có thanh cuộn nếu màn hình nhỏ */
 }
 
-.avatar {
+/* (Tùy chọn) Làm đẹp thanh cuộn riêng cho Sidebar để trông xịn hơn */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(56, 189, 248, 0.3);
+    /* Màu xanh mờ */
+    border-radius: 10px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    /* Đậm lên khi hover */
+}
+
+.profile-card,
+.info-box,
+.other-hobbies,
+.section {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Viền mờ hơn */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-subtle);
+    /* [UX] Bo góc mượt mà */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* [UX] Hiệu ứng nổi bật nhẹ khi hover vào sidebar items */
+.sidebar>div:hover {
+    border-color: rgba(56, 189, 248, 0.2);
+    box-shadow: var(--shadow-hover);
+}
+
+.avatar img {
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border: 3px solid var(--primary-color);
-}
-
-.title {
-    color: var(--primary-color);
-    font-weight: bold;
-    font-size: 1.2rem;
-}
-
-button {
-    padding: 10px 15px;
-    cursor: pointer;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    margin-top: 10px;
-}
-
-.card {
-    background-color: var(--card-bg);
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 4px solid var(--accent-color);
     margin-bottom: 20px;
-    transition: background-color 0.3s;
+    /* [ANIMATION] Avatar xoay nhẹ khi hover */
+    transition: transform 0.5s ease-in-out;
 }
 
-.skills-list {
-    list-style-type: none;
-    padding: 0;
+.profile-card:hover .avatar img {
+    transform: rotate(10deg) scale(1.05);
 }
 
-.skills-list li {
+.info-list {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.info-list li {
+    list-style: none;
+}
+
+.tagline {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    /* [ANIMATION] Tagline vào sau avatar */
+    animation: fadeInDown 1s ease-out 0.3s both;
+}
+
+.social-links a {
+    color: var(--text-secondary);
+    font-size: 1.6rem;
+    margin: 0 12px;
+    /* [UX] Hiệu ứng đổi màu mượt mà */
+    transition: color 0.2s ease, transform 0.2s ease;
     display: inline-block;
-    background: var(--primary-color);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 15px;
-    margin: 5px;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+    /* [UX] Phóng to nhẹ khi hover */
+    transform: scale(1.2);
+}
+
+/* --- [UX/ANIMATION] Main Content vào từ bên phải --- */
+.main-content {
+    animation: fadeInUp 1s ease-out 0.5s both;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+    border-left: 5px solid var(--accent-color);
+    padding-left: 18px;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+/* --- [ANIMATION] Skills fill tự động --- */
+.progress-bar {
+    background: #233149;
+    /* Đậm hơn nền card */
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+    /* Cần thiết cho animation fill */
+}
+
+.progress {
+    background: var(--accent-color);
+    height: 100%;
+    border-radius: 10px;
+    /* Dùng animation để fill */
+    animation: skillFill 2s ease-out forwards;
+    /* Định nghĩa biến CSS trong style="..." ở HTML */
+    width: var(--progress-width);
+}
+
+/* --- [UX/ANIMATION] Project Card Hover --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 18px;
+    /* [UX/ANIMATION] Di chuyển lên và nổi bóng */
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    /* Cho biết có thể click (nếu có link) */
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* [UX] Hiệu ứng ánh sáng lướt qua card khi hover */
+.project-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s;
+}
+
+.project-card:hover::after {
+    left: 100%;
+}
+
+.project-badge {
+    display: inline-block;
+    background: #233149;
+    /* Darker badge */
+    color: var(--accent-color);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* --- [UX/ANIMATION] Timeline Hover --- */
+.timeline-item {
+    display: flex;
+    margin-bottom: 20px;
+    border-left: 2px solid var(--accent-color);
+    padding-left: 25px;
+    position: relative;
+    /* [UX] Hiệu ứng đổi màu nền nhẹ */
+    transition: background-color 0.3s ease;
+    border-radius: 0 10px 10px 0;
+    padding: 15px 25px;
+}
+
+.timeline-item:hover {
+    background-color: rgba(56, 189, 248, 0.03);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    /* [UX] Điểm tròn mở rộng nhẹ khi hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover::before {
+    transform: scale(1.3);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.time {
+    font-weight: 700;
+    color: var(--accent-color);
+    min-width: 90px;
+}
+
+/* --- [UX] Hobbies Tags Hover --- */
+.hobby-tags span {
+    display: inline-block;
+    background: #233149;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin: 6px;
+    cursor: default;
+    /* [UX] Hiệu ứng nổi bật và đổi màu */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hobby-tags span:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+        margin: 30px auto;
+        gap: 20px;
+    }
+
+    .sidebar {
+        animation: fadeInDown 1s ease-out;
+    }
+
+    .main-content {
+        animation: fadeInUp 1s ease-out;
+    }
+}
+
+.progress {
+    background: var(--accent-color);
+    height: 100%;
+    border-radius: 10px;
+    width: 0;
+    /* Để JS tự fill vào */
+    transition: width 1.5s ease-in-out;
+}
+
+/* Làm nổi bật công việc hiện tại */
+.timeline-item.highlight {
+    background: rgba(56, 189, 248, 0.05);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 15px 15px 0;
+}
+
+.role-title {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+.job-details {
+    padding-left: 20px;
+    margin: 10px 0;
+    color: var(--text-secondary);
     font-size: 0.9rem;
 }
 
-a {
-    color: var(--primary-color);
+.hobby-tags.mini span {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* Style cho tiêu đề trong Sidebar (Personal Info, Hobbies...) */
+.sidebar h3 {
+    position: relative;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+
+    /* Background Header: Hiệu ứng kính mờ kết hợp gradient nhẹ */
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, transparent 100%);
+    border-radius: 8px 8px 0 0;
+
+    /* Căn chỉnh icon và chữ */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Icon trong tiêu đề */
+.sidebar h3 i {
+    color: var(--accent-color);
+    font-size: 1rem;
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.5));
+}
+
+/* Border Bottom hiện đại (Dạng 2 lớp) */
+.sidebar h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    /* Lớp mờ toàn bộ chiều rộng */
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar h3::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    /* Độ dài phần highlight */
+    height: 2px;
+    background: var(--accent-color);
+    z-index: 1;
+    box-shadow: 0 0 10px var(--accent-color);
+    /* [UX] Hiệu ứng chạy thanh ngang khi load trang hoặc hover */
+    transition: width 0.4s ease;
+}
+
+/* [UX] Khi hover vào box thì thanh border bottom dài ra */
+.info-box:hover h3::before,
+.other-hobbies:hover h3::before {
+    width: 100px;
+}
+
+/* Navbar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+}
+
+.nav-content {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.nav-logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+/* Trạng thái mặc định */
+.nav-links a {
     text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    position: relative;
+    /* Cần thiết để chứa thanh gạch chân */
+    transition: color 0.3s ease;
+}
+
+/* Thanh gạch chân ẩn (chiều rộng = 0) */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    /* Khoảng cách từ chữ xuống viền */
+    left: 50%;
+    /* Bắt đầu từ giữa */
+    transform: translateX(-50%);
+    /* Căn giữa hoàn toàn */
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    /* Hiệu ứng kéo dài mượt mà */
+}
+
+/* Khi hover: Đổi màu chữ và kéo dài thanh gạch chân */
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    /* Kéo dài ra 100% chiều rộng chữ */
+}
+
+/* Language Switcher */
+.lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.lang-btn.active {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-color);
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Điều chỉnh container để không bị Nav đè lên */
+.container {
+    margin-top: 100px !important;
 }
